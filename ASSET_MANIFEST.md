@@ -8,3 +8,7 @@
 - Procedurales en templates/sfx.gd.
 ## Paleta
 - Negro/gris industrial, metal oxidado, ceramica oscura, ambar, verde fosforo, magenta, cian.
+## Actualizacion v0.7.2
+- Ruta local workspace: `assets/models/` (copia automatica a `res://assets/models/`).
+- `marea.glb`: pendiente colocar desde Hi3D (Guerrera Cyborg).
+- `metron.glb`: pendiente.

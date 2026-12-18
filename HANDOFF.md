@@ -1,13 +1,15 @@
 # HANDOFF.md
-## Estado al cierre (v0.7.1)
-- Implementados pausa tactica (autoload PauseUI), ayuda rapida H y rango de combate S/A/B/C/D en Combat Lab y JSON v1.
-- Archivos nuevos/modificados: templates/pause_ui.gd, templates/telemetry.gd, templates/hud_telemetry.gd, build_project.py, docs.
+## Estado al cierre (v0.7.2)
+- Repositorio Git remoto sincronizado en `https://github.com/OballenEC/FreqFREAKS.git` con baseline `v0.7.1` y tag `v0.7.2`.
+- Pipeline de modelos GLB listo: colocar `marea.glb` / `metron.glb` en `assets/models/` del workspace y ejecutar `python build_project.py --run`.
+- Preset Web y `export_web.py` listos para demo hackathon.
 
 ## Pruebas
-- python build_project.py --run ejecutado.
-- Validar: P/Esc pausa solo en combate; R reinicia, M vuelve a menu; H muestra ayuda; Combat Lab muestra RANGO DE COMBATE; JSON incluye combat_grade y combat_score.
+- `python build_project.py --run` ejecutado tras el parche v0.7.2.
+- Validar en pantalla: HUD, Pausa/Ayuda (H, P/Esc), Rango de Combate y copia automatica de `assets/models`.
 
 ## Siguiente tarea exacta
-1. Colocar marea.glb / metron.glb en assets/models/ y validar escala/rotacion/autoplay.
-2. Probar Fase 1 -> 2 -> 3 completo con Pausa/Ayuda/Combat Lab.
-3. Preparar build/export web hackathon y actualizar HANDOFF_PACK.txt.
+1. Descargar modelo Hi3D ("Guerrera Cyborg") como `marea.glb` y colocarlo en `assets/models/marea.glb`.
+2. Si el bloque GLB de `player.gd` no llama aun a `_normalize_glb_avatar`, conectar la llamada al instanciar el GLB y validar escala/rotacion/autoplay en combate.
+3. Descargar/exportar `metron.glb`, validar y probar Fase 1 -> 2 -> 3.
+4. Ejecutar `python export_web.py` cuando los modelos esten validados.

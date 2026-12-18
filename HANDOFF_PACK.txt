@@ -4,6 +4,7 @@
 - build_project.py
 - config.py
 - export_handoff.py
+- export_web.py
 - fix_player_v062.py
 - patch_build_v05.py
 - patch_build_v06.py
@@ -11,6 +12,7 @@
 - patch_playability_v062.py
 - patch_v063.py
 - patch_v071.py
+- patch_v072.py
 - templates/battle_intro.gd
 - templates/character_db.gd
 - templates/freak.gd
@@ -27,6 +29,7 @@
 - templates/run_state.gd
 - templates/sfx.gd
 - templates/telemetry.gd
+- assets/models/: 0 GLB (ninguno aun)
 
 
 ===== PROJECT_BIBLE.md =====
@@ -57,26 +60,30 @@ MAREA (The Human Resonator), METRON (The Human Instrument), EL NUDO, LASTRE, GLI
 
 ===== CURRENT_STATE.md =====
 # CURRENT_STATE.md
-## v0.7.1 (Pausa tactica + Ayuda + Rango de combate)
-- Autoload PauseUI (CanvasLayer ALWAYS): P/Esc pausa (solo en combate), R reinicia fase, M menu; H overlay de ayuda con controles y terminologia.
-- Telemetry compute_combat_grade(): rango S/A/B/C/D + score; export JSON v1 incluye combat_grade y combat_score.
-- Combat Lab muestra RANGO DE COMBATE y pistas H/Pausa.
-- Resto v0.7.0 intacto: BGM industrial 120 BPM reactivo, Combat Lab, popups, avatar procedural/GLB, RunState, Dossier 7 fichas, Remix X, Thermal Lockout, limites de arena, caida + auto-reinicio 4s, 3 fases.
+## v0.7.2 (Pipeline GLB + Normalizacion + Web Export Preset)
+- Workspace `assets/models/` creado con `.gitkeep` y `MODELS_README.md`.
+- `build_project.py` sincroniza automaticamente `assets/models/*.glb` al proyecto Godot y escribe `export_presets.cfg` (preset Web).
+- `templates/player.gd`: helpers `_compute_node_aabb` y `_normalize_glb_avatar` (escala por AABB a 1.75m, grounding Y=0, centrado XZ, rotacion Y configurable).
+- `export_web.py` listo para exportacion Web headless hackathon.
+- Git remoto activo: https://github.com/OballenEC/FreqFREAKS.git (main + tags v0.7.1 / v0.7.2).
+- Resto v0.7.1 intacto: PauseUI, Grade S/A/B/C/D, BGM 120 BPM, Combat Lab, Popups, RunState, Dossier 7 fichas, Remix X, Thermal Lockout, 3 fases.
 
 ===== HANDOFF.md =====
 # HANDOFF.md
-## Estado al cierre (v0.7.1)
-- Implementados pausa tactica (autoload PauseUI), ayuda rapida H y rango de combate S/A/B/C/D en Combat Lab y JSON v1.
-- Archivos nuevos/modificados: templates/pause_ui.gd, templates/telemetry.gd, templates/hud_telemetry.gd, build_project.py, docs.
+## Estado al cierre (v0.7.2)
+- Repositorio Git remoto sincronizado en `https://github.com/OballenEC/FreqFREAKS.git` con baseline `v0.7.1` y tag `v0.7.2`.
+- Pipeline de modelos GLB listo: colocar `marea.glb` / `metron.glb` en `assets/models/` del workspace y ejecutar `python build_project.py --run`.
+- Preset Web y `export_web.py` listos para demo hackathon.
 
 ## Pruebas
-- python build_project.py --run ejecutado.
-- Validar: P/Esc pausa solo en combate; R reinicia, M vuelve a menu; H muestra ayuda; Combat Lab muestra RANGO DE COMBATE; JSON incluye combat_grade y combat_score.
+- `python build_project.py --run` ejecutado tras el parche v0.7.2.
+- Validar en pantalla: HUD, Pausa/Ayuda (H, P/Esc), Rango de Combate y copia automatica de `assets/models`.
 
 ## Siguiente tarea exacta
-1. Colocar marea.glb / metron.glb en assets/models/ y validar escala/rotacion/autoplay.
-2. Probar Fase 1 -> 2 -> 3 completo con Pausa/Ayuda/Combat Lab.
-3. Preparar build/export web hackathon y actualizar HANDOFF_PACK.txt.
+1. Descargar modelo Hi3D ("Guerrera Cyborg") como `marea.glb` y colocarlo en `assets/models/marea.glb`.
+2. Si el bloque GLB de `player.gd` no llama aun a `_normalize_glb_avatar`, conectar la llamada al instanciar el GLB y validar escala/rotacion/autoplay en combate.
+3. Descargar/exportar `metron.glb`, validar y probar Fase 1 -> 2 -> 3.
+4. Ejecutar `python export_web.py` cuando los modelos esten validados.
 
 ===== TASK_QUEUE.md =====
 # TASK_QUEUE.md
@@ -85,7 +92,8 @@ MAREA (The Human Resonator), METRON (The Human Instrument), EL NUDO, LASTRE, GLI
 - [x] Intelligent Interface Design v1 (TelemetryHud, Dossier Tab, Thermal, Structural, JSON v1).
 - [x] C Bloqueo/Parada + MAREA/METRON estilos + stats reales DB + aura/ambiente.
 - [x] RunState continuidad entre fases + Resonance Remix X + overheat lockout + Dossier 7 fichas.
-- [ ] Modelos GLB reales MAREA y METRON via H3D + Meshy.
+- [x] Pipeline GLB + preset Web (v0.7.2) listo en workspace y builder.
+- [ ] Modelos GLB reales MAREA y METRON via H3D + Meshy (descargar/colocar en assets/models/ y validar).
 - [ ] Validar animaciones GLB y ajuste de escala/rotacion.
 - [ ] Exportacion web / build demo hackathon.
 
@@ -102,6 +110,8 @@ MAREA (The Human Resonator), METRON (The Human Instrument), EL NUDO, LASTRE, GLI
 - [DEC-03] Terminologia de HUD alineada al universo: INTEGRIDAD, RESONANCIA, SOBRECARGA, THERMAL LOAD, STRUCTURAL INTEGRITY, RANGO.
 - [DEC-04] Assets 3D via H3D/Meshy exportados como GLB en assets/models/, manteniendo capsula Jolt como colision.
 - [DEC-05] Documentacion obligatoria en 7 archivos markdown dentro del workspace Python.
+- [DEC-06] Control de versiones con Git en el workspace Python; el proyecto Godot en Saved Games es artefacto regenerable; tags por version (v0.7.1 baseline).
+- [DEC-07] Pipeline de modelos 3D en `assets/models/` con copia automatica en build, normalizacion AABB/grounding y preset Web listo para hackathon.
 
 ===== ASSET_MANIFEST.md =====
 # ASSET_MANIFEST.md
@@ -114,8 +124,17 @@ MAREA (The Human Resonator), METRON (The Human Instrument), EL NUDO, LASTRE, GLI
 - Procedurales en templates/sfx.gd.
 ## Paleta
 - Negro/gris industrial, metal oxidado, ceramica oscura, ambar, verde fosforo, magenta, cian.
+## Actualizacion v0.7.2
+- Ruta local workspace: `assets/models/` (copia automatica a `res://assets/models/`).
+- `marea.glb`: pendiente colocar desde Hi3D (Guerrera Cyborg).
+- `metron.glb`: pendiente.
 
 ===== CHANGELOG.md =====
+## v0.7.2 - Pipeline GLB, Normalizacion y Preset Web
+- Carpetas `assets/models/` en workspace y copia automatica al proyecto Godot desde `build_project.py`.
+- Helpers de normalizacion AABB/grounding/rotacion en `player.gd` para GLB de Hi3D/Meshy.
+- `export_presets.cfg` Web y script `export_web.py` agregados.
+
 ## v0.7.1 - Pausa tactica, Ayuda y Rango de combate
 - Autoload PauseUI: pausa con P/Esc, reinicio con R, menu con M, overlay de ayuda con H.
 - Telemetry: compute_combat_grade() y campos combat_grade / combat_score en JSON v1.

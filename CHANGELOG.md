@@ -1,3 +1,8 @@
+## v0.7.2 - Pipeline GLB, Normalizacion y Preset Web
+- Carpetas `assets/models/` en workspace y copia automatica al proyecto Godot desde `build_project.py`.
+- Helpers de normalizacion AABB/grounding/rotacion en `player.gd` para GLB de Hi3D/Meshy.
+- `export_presets.cfg` Web y script `export_web.py` agregados.
+
 ## v0.7.1 - Pausa tactica, Ayuda y Rango de combate
 - Autoload PauseUI: pausa con P/Esc, reinicio con R, menu con M, overlay de ayuda con H.
 - Telemetry: compute_combat_grade() y campos combat_grade / combat_score en JSON v1.

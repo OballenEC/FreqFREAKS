@@ -1,3 +1,4 @@
+import shutil
 import argparse
 import os
 import sys
@@ -1115,6 +1116,8 @@ def build() -> None:
             norm_lines.append(ln)
         (root / src.name).write_text("\n".join(norm_lines), encoding="utf-8")
 
+    sync_asset_models(root)
+    write_web_export_preset(root)
     print(f"Proyecto Godot generado en: {root}")
 
 
@@ -1130,6 +1133,58 @@ def run_godot(editor: bool = False) -> None:
     print(f"Ejecutando: {GODOT_EXE} {args}")
     os.startfile(str(GODOT_EXE), arguments=args)
 
+
+
+# --- v0.7.2: Sincronizar assets/models y preset Web ---
+def sync_asset_models(project_dir: Path) -> None:
+    src_dir = Path(__file__).resolve().parent / "assets" / "models"
+    dst_dir = Path(project_dir) / "assets" / "models"
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    copied = 0
+    if src_dir.exists():
+        for f in src_dir.iterdir():
+            if f.is_file() and f.suffix.lower() in (".glb", ".gltf", ".bin", ".png", ".jpg", ".jpeg", ".webp", ".tres"):
+                shutil.copy2(f, dst_dir / f.name)
+                copied += 1
+    if copied > 0:
+        print(f"Assets 3D copiados a {dst_dir}: {copied} archivo(s)")
+    else:
+        print(f"assets/models listo en {dst_dir} (sin GLB nuevos aun)")
+
+def write_web_export_preset(project_dir: Path) -> None:
+    cfg_path = Path(project_dir) / "export_presets.cfg"
+    web_preset = """[preset.0]
+
+name="Web"
+platform="Web"
+runnable=true
+advanced_options=false
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter=""
+exclude_filter=""
+export_path="build/web/index.html"
+
+[preset.0.options]
+
+custom_template/debug=""
+custom_template/release=""
+variant/extensions_support=false
+variant/thread_support=false
+vram_texture_compression/for_desktop=true
+vram_texture_compression/for_mobile=false
+html/export_icon=true
+html/custom_html_shell=""
+html/head_include=""
+html/canvas_resize_policy=2
+html/focus_canvas_on_start=true
+html/experimental_virtual_keyboard=false
+progressive_web_app/enabled=false
+"""
+    cfg_path.write_text(web_preset, encoding="utf-8")
+    (Path(project_dir) / "build" / "web").mkdir(parents=True, exist_ok=True)
+    print(f"Preset Web actualizado en {cfg_path}")
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Builder de FREQ/FREAKS para Godot 4.4")

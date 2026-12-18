@@ -5,3 +5,4 @@
 - [DEC-04] Assets 3D via H3D/Meshy exportados como GLB en assets/models/, manteniendo capsula Jolt como colision.
 - [DEC-05] Documentacion obligatoria en 7 archivos markdown dentro del workspace Python.
 - [DEC-06] Control de versiones con Git en el workspace Python; el proyecto Godot en Saved Games es artefacto regenerable; tags por version (v0.7.1 baseline).
+- [DEC-07] Pipeline de modelos 3D en `assets/models/` con copia automatica en build, normalizacion AABB/grounding y preset Web listo para hackathon.

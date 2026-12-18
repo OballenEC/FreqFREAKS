@@ -1414,3 +1414,37 @@ func _physics_process(delta: float) -> void:
         velocity.x = move_toward(velocity.x, 0.0, move_speed)
         velocity.z = move_toward(velocity.z, 0.0, move_speed)
     move_and_slide()
+
+func _compute_node_aabb(node: Node) -> AABB:
+    var has_box: bool = false
+    var result: AABB = AABB()
+    var stack: Array = [node]
+    while not stack.is_empty():
+        var cur: Node = stack.pop_back()
+        if cur is VisualInstance3D:
+            var vi: VisualInstance3D = cur as VisualInstance3D
+            var box: AABB = vi.get_aabb()
+            if box.size.length_squared() > 0.000001:
+                if not has_box:
+                    result = box
+                    has_box = true
+                else:
+                    result = result.merge(box)
+        for ch in cur.get_children():
+            stack.append(ch)
+    return result
+
+func _normalize_glb_avatar(model_root: Node3D, target_height: float = 1.75, rot_y_deg: float = 0.0) -> void:
+    if model_root == null or not is_instance_valid(model_root):
+        return
+    model_root.rotation_degrees.y = rot_y_deg
+    var raw_aabb: AABB = _compute_node_aabb(model_root)
+    if raw_aabb.size.y > 0.001:
+        var s: float = target_height / raw_aabb.size.y
+        model_root.scale = Vector3(s, s, s)
+        var norm_aabb: AABB = _compute_node_aabb(model_root)
+        var cx: float = norm_aabb.position.x + norm_aabb.size.x * 0.5
+        var cz: float = norm_aabb.position.z + norm_aabb.size.z * 0.5
+        model_root.position.x -= cx
+        model_root.position.z -= cz
+        model_root.position.y -= norm_aabb.position.y
