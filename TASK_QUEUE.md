@@ -6,7 +6,8 @@
 - [x] RunState continuidad entre fases + Resonance Remix X + overheat lockout + Dossier 7 fichas.
 - [x] Pipeline GLB + preset Web (v0.7.2) listo en workspace y builder.
 - [ ] Modelos GLB reales MAREA y METRON via H3D + Meshy (descargar/colocar en assets/models/ y validar).
-- [ ] Validar animaciones GLB y ajuste de escala/rotacion.
+- [x] Camara Arena Brawler + vestidor industrial/oculto (v0.7.3).
+- [ ] Validar animaciones GLB y ajuste de escala/rotacion (marea.glb / metron.glb).
 - [ ] Exportacion web / build demo hackathon.
 
 ## Post-MVP

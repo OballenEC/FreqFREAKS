@@ -1,8 +1,7 @@
 # CURRENT_STATE.md
-## v0.7.2 (Pipeline GLB + Normalizacion + Web Export Preset)
-- Workspace `assets/models/` creado con `.gitkeep` y `MODELS_README.md`.
-- `build_project.py` sincroniza automaticamente `assets/models/*.glb` al proyecto Godot y escribe `export_presets.cfg` (preset Web).
-- `templates/player.gd`: helpers `_compute_node_aabb` y `_normalize_glb_avatar` (escala por AABB a 1.75m, grounding Y=0, centrado XZ, rotacion Y configurable).
-- `export_web.py` listo para exportacion Web headless hackathon.
-- Git remoto activo: https://github.com/OballenEC/FreqFREAKS.git (main + tags v0.7.1 / v0.7.2).
-- Resto v0.7.1 intacto: PauseUI, Grade S/A/B/C/D, BGM 120 BPM, Combat Lab, Popups, RunState, Dossier 7 fichas, Remix X, Thermal Lockout, 3 fases.
+## v0.7.3 (Camara Arena Brawler + Vestidor Industrial/Oculto + Integracion GLB)
+- Camara de combate estilo arena brawler (referencias Def Jam: Fight for NY / Tom and Jerry Xbox): seguimiento de punto medio jugador-Freak, distancia dinamica, FOV punch en impactos/paradas/berserk y angulo bajo en SOBRECARGA/REMIX.
+- `templates/arena_dressing.gd`: vestidor procedural sin colisiones con estetica Industrial Biomechanical Horror x Analog Cyberpunk x Occult Technology (rejilla instrumental, pilares de fabrica, tuberias oxidadas, anillos de anomalia magenta/cian, luces ambar/cian/magenta/rojo/fosforo y niebla industrial).
+- Paleta funcional aplicada al entorno y sincronizada con banda activa ROJA/VIOLETA/CIAN.
+- Pipeline `marea.glb` listo en `assets/models/`: normalizacion AABB/grounding y fallback biomecanico conservado.
+- Git remoto: https://github.com/OballenEC/FreqFREAKS.git (main + tag v0.7.3).

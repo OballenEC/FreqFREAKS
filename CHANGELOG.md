@@ -1,3 +1,8 @@
+## v0.7.3 - Camara Arena Brawler, Vestidor Industrial/Oculto e Integracion GLB
+- Camara brawler dinamica (Def Jam / Tom & Jerry Xbox style) con zoom, seguimiento y FOV punch.
+- `templates/arena_dressing.gd` con arquitectura industrial, diagramas ocultos y paleta funcional.
+- Preparado `assets/models/marea.glb` con normalizacion AABB y respaldo procedural.
+
 ## v0.7.2 - Pipeline GLB, Normalizacion y Preset Web
 - Carpetas `assets/models/` en workspace y copia automatica al proyecto Godot desde `build_project.py`.
 - Helpers de normalizacion AABB/grounding/rotacion en `player.gd` para GLB de Hi3D/Meshy.

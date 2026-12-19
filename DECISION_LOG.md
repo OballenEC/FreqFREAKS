@@ -6,3 +6,4 @@
 - [DEC-05] Documentacion obligatoria en 7 archivos markdown dentro del workspace Python.
 - [DEC-06] Control de versiones con Git en el workspace Python; el proyecto Godot en Saved Games es artefacto regenerable; tags por version (v0.7.1 baseline).
 - [DEC-07] Pipeline de modelos 3D en `assets/models/` con copia automatica en build, normalizacion AABB/grounding y preset Web listo para hackathon.
+- [DEC-08] Camara Arena Brawler (Def Jam / Tom & Jerry Xbox) y vestidor procedural industrial/oculto sin alterar colisiones Jolt.

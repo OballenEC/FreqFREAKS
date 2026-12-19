@@ -1,15 +1,14 @@
 # HANDOFF.md
-## Estado al cierre (v0.7.2)
-- Repositorio Git remoto sincronizado en `https://github.com/OballenEC/FreqFREAKS.git` con baseline `v0.7.1` y tag `v0.7.2`.
-- Pipeline de modelos GLB listo: colocar `marea.glb` / `metron.glb` en `assets/models/` del workspace y ejecutar `python build_project.py --run`.
-- Preset Web y `export_web.py` listos para demo hackathon.
+## Estado al cierre (v0.7.3)
+- Implementada camara Arena Brawler y vestidor industrial/oculto (`arena_dressing.gd`) alineado al documento de direccion de arte.
+- `marea.glb` (Guerrera Cyborg Hi3D) listo para colocarse en `assets/models/marea.glb` y ser copiado por `build_project.py`.
+- Repositorio remoto actualizado con tag `v0.7.3`.
 
 ## Pruebas
-- `python build_project.py --run` ejecutado tras el parche v0.7.2.
-- Validar en pantalla: HUD, Pausa/Ayuda (H, P/Esc), Rango de Combate y copia automatica de `assets/models`.
+- `python build_project.py --run` ejecutado.
+- Validar en pantalla: camara sigue al Freak mas cercano, FOV punch en golpes, ambiente industrial con luces ambar/cian/magenta y anillos de anomalia, y carga de `marea.glb` si esta presente.
 
 ## Siguiente tarea exacta
-1. Descargar modelo Hi3D ("Guerrera Cyborg") como `marea.glb` y colocarlo en `assets/models/marea.glb`.
-2. Si el bloque GLB de `player.gd` no llama aun a `_normalize_glb_avatar`, conectar la llamada al instanciar el GLB y validar escala/rotacion/autoplay en combate.
-3. Descargar/exportar `metron.glb`, validar y probar Fase 1 -> 2 -> 3.
-4. Ejecutar `python export_web.py` cuando los modelos esten validados.
+1. Confirmar `marea.glb` descargado en `assets/models/marea.glb` y ajustar `GLB_ROT_Y_DEG` (0 o 180) y escala si Hi3D exporta en T-pose.
+2. Exportar/descargar `metron.glb` y colocarlo en `assets/models/metron.glb`.
+3. Probar flujo completo Fase 1 -> 2 -> 3 y ejecutar `python export_web.py`.

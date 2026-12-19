@@ -13,6 +13,8 @@
 - patch_v063.py
 - patch_v071.py
 - patch_v072.py
+- patch_v073.py
+- templates/arena_dressing.gd
 - templates/battle_intro.gd
 - templates/character_db.gd
 - templates/freak.gd
@@ -60,30 +62,28 @@ MAREA (The Human Resonator), METRON (The Human Instrument), EL NUDO, LASTRE, GLI
 
 ===== CURRENT_STATE.md =====
 # CURRENT_STATE.md
-## v0.7.2 (Pipeline GLB + Normalizacion + Web Export Preset)
-- Workspace `assets/models/` creado con `.gitkeep` y `MODELS_README.md`.
-- `build_project.py` sincroniza automaticamente `assets/models/*.glb` al proyecto Godot y escribe `export_presets.cfg` (preset Web).
-- `templates/player.gd`: helpers `_compute_node_aabb` y `_normalize_glb_avatar` (escala por AABB a 1.75m, grounding Y=0, centrado XZ, rotacion Y configurable).
-- `export_web.py` listo para exportacion Web headless hackathon.
-- Git remoto activo: https://github.com/OballenEC/FreqFREAKS.git (main + tags v0.7.1 / v0.7.2).
-- Resto v0.7.1 intacto: PauseUI, Grade S/A/B/C/D, BGM 120 BPM, Combat Lab, Popups, RunState, Dossier 7 fichas, Remix X, Thermal Lockout, 3 fases.
+## v0.7.3 (Camara Arena Brawler + Vestidor Industrial/Oculto + Integracion GLB)
+- Camara de combate estilo arena brawler (referencias Def Jam: Fight for NY / Tom and Jerry Xbox): seguimiento de punto medio jugador-Freak, distancia dinamica, FOV punch en impactos/paradas/berserk y angulo bajo en SOBRECARGA/REMIX.
+- `templates/arena_dressing.gd`: vestidor procedural sin colisiones con estetica Industrial Biomechanical Horror x Analog Cyberpunk x Occult Technology (rejilla instrumental, pilares de fabrica, tuberias oxidadas, anillos de anomalia magenta/cian, luces ambar/cian/magenta/rojo/fosforo y niebla industrial).
+- Paleta funcional aplicada al entorno y sincronizada con banda activa ROJA/VIOLETA/CIAN.
+- Pipeline `marea.glb` listo en `assets/models/`: normalizacion AABB/grounding y fallback biomecanico conservado.
+- Git remoto: https://github.com/OballenEC/FreqFREAKS.git (main + tag v0.7.3).
 
 ===== HANDOFF.md =====
 # HANDOFF.md
-## Estado al cierre (v0.7.2)
-- Repositorio Git remoto sincronizado en `https://github.com/OballenEC/FreqFREAKS.git` con baseline `v0.7.1` y tag `v0.7.2`.
-- Pipeline de modelos GLB listo: colocar `marea.glb` / `metron.glb` en `assets/models/` del workspace y ejecutar `python build_project.py --run`.
-- Preset Web y `export_web.py` listos para demo hackathon.
+## Estado al cierre (v0.7.3)
+- Implementada camara Arena Brawler y vestidor industrial/oculto (`arena_dressing.gd`) alineado al documento de direccion de arte.
+- `marea.glb` (Guerrera Cyborg Hi3D) listo para colocarse en `assets/models/marea.glb` y ser copiado por `build_project.py`.
+- Repositorio remoto actualizado con tag `v0.7.3`.
 
 ## Pruebas
-- `python build_project.py --run` ejecutado tras el parche v0.7.2.
-- Validar en pantalla: HUD, Pausa/Ayuda (H, P/Esc), Rango de Combate y copia automatica de `assets/models`.
+- `python build_project.py --run` ejecutado.
+- Validar en pantalla: camara sigue al Freak mas cercano, FOV punch en golpes, ambiente industrial con luces ambar/cian/magenta y anillos de anomalia, y carga de `marea.glb` si esta presente.
 
 ## Siguiente tarea exacta
-1. Descargar modelo Hi3D ("Guerrera Cyborg") como `marea.glb` y colocarlo en `assets/models/marea.glb`.
-2. Si el bloque GLB de `player.gd` no llama aun a `_normalize_glb_avatar`, conectar la llamada al instanciar el GLB y validar escala/rotacion/autoplay en combate.
-3. Descargar/exportar `metron.glb`, validar y probar Fase 1 -> 2 -> 3.
-4. Ejecutar `python export_web.py` cuando los modelos esten validados.
+1. Confirmar `marea.glb` descargado en `assets/models/marea.glb` y ajustar `GLB_ROT_Y_DEG` (0 o 180) y escala si Hi3D exporta en T-pose.
+2. Exportar/descargar `metron.glb` y colocarlo en `assets/models/metron.glb`.
+3. Probar flujo completo Fase 1 -> 2 -> 3 y ejecutar `python export_web.py`.
 
 ===== TASK_QUEUE.md =====
 # TASK_QUEUE.md
@@ -94,7 +94,8 @@ MAREA (The Human Resonator), METRON (The Human Instrument), EL NUDO, LASTRE, GLI
 - [x] RunState continuidad entre fases + Resonance Remix X + overheat lockout + Dossier 7 fichas.
 - [x] Pipeline GLB + preset Web (v0.7.2) listo en workspace y builder.
 - [ ] Modelos GLB reales MAREA y METRON via H3D + Meshy (descargar/colocar en assets/models/ y validar).
-- [ ] Validar animaciones GLB y ajuste de escala/rotacion.
+- [x] Camara Arena Brawler + vestidor industrial/oculto (v0.7.3).
+- [ ] Validar animaciones GLB y ajuste de escala/rotacion (marea.glb / metron.glb).
 - [ ] Exportacion web / build demo hackathon.
 
 ## Post-MVP
@@ -112,6 +113,7 @@ MAREA (The Human Resonator), METRON (The Human Instrument), EL NUDO, LASTRE, GLI
 - [DEC-05] Documentacion obligatoria en 7 archivos markdown dentro del workspace Python.
 - [DEC-06] Control de versiones con Git en el workspace Python; el proyecto Godot en Saved Games es artefacto regenerable; tags por version (v0.7.1 baseline).
 - [DEC-07] Pipeline de modelos 3D en `assets/models/` con copia automatica en build, normalizacion AABB/grounding y preset Web listo para hackathon.
+- [DEC-08] Camara Arena Brawler (Def Jam / Tom & Jerry Xbox) y vestidor procedural industrial/oculto sin alterar colisiones Jolt.
 
 ===== ASSET_MANIFEST.md =====
 # ASSET_MANIFEST.md
@@ -129,7 +131,17 @@ MAREA (The Human Resonator), METRON (The Human Instrument), EL NUDO, LASTRE, GLI
 - `marea.glb`: pendiente colocar desde Hi3D (Guerrera Cyborg).
 - `metron.glb`: pendiente.
 
+## Actualizacion v0.7.3
+- Vestidor de arena `templates/arena_dressing.gd` (industrial + instrumentacion oculta).
+- Paleta: ambar (instrumentacion/calor), cian (resonancia/datos), magenta (anomalia), rojo (peligro), fosforo (senal).
+- `marea.glb` (Hi3D Guerrera Cyborg): colocar en `assets/models/`.
+
 ===== CHANGELOG.md =====
+## v0.7.3 - Camara Arena Brawler, Vestidor Industrial/Oculto e Integracion GLB
+- Camara brawler dinamica (Def Jam / Tom & Jerry Xbox style) con zoom, seguimiento y FOV punch.
+- `templates/arena_dressing.gd` con arquitectura industrial, diagramas ocultos y paleta funcional.
+- Preparado `assets/models/marea.glb` con normalizacion AABB y respaldo procedural.
+
 ## v0.7.2 - Pipeline GLB, Normalizacion y Preset Web
 - Carpetas `assets/models/` en workspace y copia automatica al proyecto Godot desde `build_project.py`.
 - Helpers de normalizacion AABB/grounding/rotacion en `player.gd` para GLB de Hi3D/Meshy.

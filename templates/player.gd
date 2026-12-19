@@ -85,6 +85,17 @@ var block_fx_mat: StandardMaterial3D
 var avatar_root: Node3D
 var avatar_accent_mats: Array[StandardMaterial3D] = []
 
+# --- v0.7.3: Camara Arena Brawler (Def Jam / Tom & Jerry Xbox style) ---
+var _brawler_cam: Camera3D = null
+var _cam_fov_base: float = 54.0
+var _cam_punch_boost: float = 0.0
+var _cam_zoom_boost: float = 0.0
+var _cam_current_dist: float = 6.4
+var _arena_dressing_ref: Node = null
+var _glb_avatar_node: Node3D = null
+var _glb_anim_player: AnimationPlayer = null
+
+
 var colors: Array[Color] = [
     Color(1.0, 0.15, 0.25, 1.0),
     Color(0.75, 0.2, 1.0, 1.0),
@@ -448,6 +459,8 @@ func _start_battle_intro() -> void:
                 fn.set("intro_frozen", false)
 
 func _apply_freq_color() -> void:
+    if _arena_dressing_ref != null and is_instance_valid(_arena_dressing_ref) and _arena_dressing_ref.has_method("set_freq_band"):
+        _arena_dressing_ref.call("set_freq_band", current_freq)
     mat.albedo_color = colors[current_freq]
     mat.emission_enabled = true
     mat.emission = colors[current_freq]
@@ -458,6 +471,8 @@ func _apply_freq_color() -> void:
         aura_mat_a.albedo_color = Color(colors[current_freq].r, colors[current_freq].g, colors[current_freq].b, 0.55)
 
 func _shake_camera(amount: float) -> void:
+    _cam_punch_boost = minf(11.0, _cam_punch_boost + 4.2)
+    _cam_zoom_boost = minf(3.2, _cam_zoom_boost + 1.4)
     shake_amount = maxf(shake_amount, amount)
 
 func _add_thermal(amount: float) -> void:
@@ -1267,6 +1282,7 @@ func emit_freq_pulse(multiplier: float = 1.0) -> void:
                     tel.call("add_damage_dealt", 20.0 * multiplier)
 
 func _physics_process(delta: float) -> void:
+    _update_brawler_camera(delta: float)
     punch_cd = maxf(0.0, punch_cd - delta)
     kick_cd = maxf(0.0, kick_cd - delta)
     pulse_cd = maxf(0.0, pulse_cd - delta)
@@ -1448,3 +1464,72 @@ func _normalize_glb_avatar(model_root: Node3D, target_height: float = 1.75, rot_
         model_root.position.x -= cx
         model_root.position.z -= cz
         model_root.position.y -= norm_aabb.position.y
+
+
+func _setup_brawler_camera_and_dressing() -> void:
+    if _brawler_cam == null or not is_instance_valid(_brawler_cam):
+        _brawler_cam = get_viewport().get_camera_3d()
+        if _brawler_cam != null:
+            _cam_fov_base = _brawler_cam.fov
+    if get_parent() != null and get_parent().get_node_or_null("ArenaDressing") == null:
+        var dress_script: Script = load("res://arena_dressing.gd")
+        if dress_script != null:
+            var dress_node: Node3D = Node3D.new()
+            dress_node.set_script(dress_script)
+            get_parent().add_child(dress_node)
+            _arena_dressing_ref = dress_node
+
+func _find_nearest_freak_pos() -> Vector3:
+    var best_pos: Vector3 = global_position + global_transform.basis.z * -2.5
+    var best_dist: float = 9999.0
+    var groups_to_check: Array[String] = ["freaks", "freak", "enemies"]
+    var seen: Dictionary = {}
+    for g in groups_to_check:
+        for n in get_tree().get_nodes_in_group(g):
+            if n == null or not is_instance_valid(n) or seen.has(n.get_instance_id()):
+                continue
+            seen[n.get_instance_id()] = true
+            if n is Node3D:
+                var n3: Node3D = n as Node3D
+                var is_dead_v: Variant = n.get("dead")
+                if is_dead_v != null and bool(is_dead_v):
+                    continue
+                var d: float = global_position.distance_to(n3.global_position)
+                if d < best_dist:
+                    best_dist = d
+                    best_pos = n3.global_position
+    return best_pos
+
+func _update_brawler_camera(delta: float) -> void:
+    if _brawler_cam == null or not is_instance_valid(_brawler_cam):
+        _brawler_cam = get_viewport().get_camera_3d()
+        if _brawler_cam == null:
+            return
+        _cam_fov_base = _brawler_cam.fov
+
+    var enemy_pos: Vector3 = _find_nearest_freak_pos()
+    var mid: Vector3 = (global_position + enemy_pos) * 0.5
+    var separation: float = global_position.distance_to(enemy_pos)
+    var desired_dist: float = clampf(5.2 + separation * 0.42, 5.0, 8.6)
+    if berserk_timer > 0.0 or remix_charge >= 100.0:
+        desired_dist = clampf(desired_dist - 0.9, 4.4, 7.4)
+    _cam_current_dist = lerpf(_cam_current_dist, desired_dist, clampf(delta * 4.5, 0.0, 1.0))
+
+    # 2.5D/3D brawler framing: ligero angulo lateral + altura industrial
+    var cam_offset: Vector3 = Vector3(2.6, 3.35, 5.4).normalized() * _cam_current_dist
+    var desired_pos: Vector3 = mid + cam_offset
+    var look_target: Vector3 = mid + Vector3(0.0, 1.15, 0.0)
+    if berserk_timer > 0.0 or remix_charge >= 100.0:
+        desired_pos.y -= 0.55
+        look_target.y += 0.35
+
+    _brawler_cam.global_position = _brawler_cam.global_position.lerp(desired_pos, clampf(delta * 5.2, 0.0, 1.0))
+    _brawler_cam.look_at(look_target, Vector3.UP)
+
+    # FOV punch en impactos / paradas / berserk
+    _cam_punch_boost = lerpf(_cam_punch_boost, 0.0, clampf(delta * 7.5, 0.0, 1.0))
+    _cam_zoom_boost = lerpf(_cam_zoom_boost, 0.0, clampf(delta * 5.0, 0.0, 1.0))
+    var target_fov: float = _cam_fov_base + _cam_punch_boost - _cam_zoom_boost
+    if berserk_timer > 0.0:
+        target_fov += 3.5
+    _brawler_cam.fov = lerpf(_brawler_cam.fov, target_fov, clampf(delta * 8.0, 0.0, 1.0))

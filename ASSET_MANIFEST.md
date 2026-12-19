@@ -12,3 +12,8 @@
 - Ruta local workspace: `assets/models/` (copia automatica a `res://assets/models/`).
 - `marea.glb`: pendiente colocar desde Hi3D (Guerrera Cyborg).
 - `metron.glb`: pendiente.
+
+## Actualizacion v0.7.3
+- Vestidor de arena `templates/arena_dressing.gd` (industrial + instrumentacion oculta).
+- Paleta: ambar (instrumentacion/calor), cian (resonancia/datos), magenta (anomalia), rojo (peligro), fosforo (senal).
+- `marea.glb` (Hi3D Guerrera Cyborg): colocar en `assets/models/`.
